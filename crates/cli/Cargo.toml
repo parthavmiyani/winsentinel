@@ -1,0 +1,25 @@
+[package]
+name = "winsentinel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "winsentinel"
+path = "src/main.rs"
+
+[dependencies]
+winsentinel-core.workspace = true
+winsentinel-collectors.workspace = true
+winsentinel-service.workspace = true
+winsentinel-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+
+[lints]
+workspace = true

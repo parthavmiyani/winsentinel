@@ -1,0 +1,7 @@
+# Use Rust's bundled MinGW linker, not whichever gcc is first on PATH.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-self-contained=yes"]
+
+# Older MinGW headers default to Windows XP and hide functions that SQLite needs. This says Windows 10.
+[env]
+CFLAGS_x86_64_pc_windows_gnu = "-D_WIN32_WINNT=0x0A00"

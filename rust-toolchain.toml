@@ -1,0 +1,6 @@
+# The GNU toolchain works without Visual Studio. With the VS Build Tools installed, you can use
+# "stable-x86_64-pc-windows-msvc" instead; no source change is needed.
+[toolchain]
+channel = "stable-x86_64-pc-windows-gnu"
+components = ["clippy", "rustfmt"]
+profile = "minimal"
