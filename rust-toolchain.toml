@@ -1,3 +1,5 @@
+# Install it once with: rustup toolchain install stable-x86_64-pc-windows-gnu
+# (rustup does not do it by itself for a name that contains the target.)
 # The GNU toolchain works without Visual Studio. With the VS Build Tools installed, you can use
 # "stable-x86_64-pc-windows-msvc" instead; no source change is needed.
 [toolchain]

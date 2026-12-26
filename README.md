@@ -35,17 +35,18 @@ There are no ready-made downloads. You build it yourself, which takes five to te
 
 You need Windows 10 or 11 (x64) and
 
-- [Rust](https://rustup.rs). The right version is chosen by `rust-toolchain.toml`. Visual Studio is not needed.
+- [Rust](https://rustup.rs) with the GNU toolchain, which the first command below installs. Visual Studio is not needed.
 - `gcc` on the PATH, to compile SQLite. [WinLibs](https://winlibs.com) and [TDM-GCC](https://jmeubank.github.io/tdm-gcc/)
   both have one.
 
 Use a short folder such as `C:\dev\winsentinel`, because the linker fails on paths over 260 characters.
 
+    rustup toolchain install stable-x86_64-pc-windows-gnu
     git clone https://github.com/parthavmiyani/winsentinel
     cd winsentinel
     cargo build --release
 
-The two programs are then in `target\release`:
+If you see `target tuple in channel name`, the first command is missing. The two programs are then in `target\release`:
 
 | Program | What it is |
 |---|---|
