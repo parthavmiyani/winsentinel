@@ -446,8 +446,9 @@ mod tests {
         create_dir_with(&dir, &data_rights(&sid).replace("O:BA", "")).unwrap();
         let (write, read) = (std::fs::write(dir.join("a"), b"x"), std::fs::read_dir(&dir).map(|_| ()));
         let weak = access::check(&dir);
-        std::fs::remove_dir(&dir).unwrap();
-        assert!(write.is_err() && read.is_ok());
+        std::fs::remove_dir_all(&dir).unwrap();
+        // Administrators may write, also when a build server runs this test as one.
+        assert!(write.is_err() != is_elevated() && read.is_ok());
         // The only thing wrong with it is the owner.
         assert!(is_elevated() || weak.unwrap_err().to_string().contains("belongs to"));
     }

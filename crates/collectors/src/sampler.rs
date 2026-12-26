@@ -607,7 +607,8 @@ mod tests {
         child.wait().unwrap();
         drop(client);
         let id = child.id();
-        let t = s.tick().unwrap();
+        // As administrator, `tick` would leave a process this young to the next one.
+        let t = s.last_tick().unwrap();
         assert!(t.net.endpoints.unwrap().iter().any(|e| e.pid == id && e.remote == Some(at)));
         let p = t.ended.iter().find(|p| p.pid == id).unwrap();
         assert!(p.cmdline.as_ref().is_some_and(|c| c.contains("TcpClient")) && p.file.is_some());

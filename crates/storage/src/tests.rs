@@ -440,7 +440,11 @@ fn a_folder_without_write_access_can_be_read() {
         assert!(c.arg(&t.0).args(args).output().unwrap().status.success());
     };
     let user = format!(r"{}\{}", std::env::var("USERDOMAIN").unwrap(), std::env::var("USERNAME").unwrap());
-    let read_only = || icacls(&["/inheritance:r", "/grant:r", &format!("{user}:(OI)(CI)RX"), "/q"]);
+    // Administrators and Windows go too, or an administrator who runs this test could still write.
+    let read_only = || {
+        icacls(&["/inheritance:r", "/grant:r", &format!("{user}:(OI)(CI)RX"), "/q"]);
+        icacls(&["/remove:g", "*S-1-5-32-544", "*S-1-5-18", "/q"]);
+    };
     let normal = || icacls(&["/grant:r", &format!("{user}:(OI)(CI)F"), "/q"]);
     let read = || Reader::open(&t.0).and_then(|r| r.history(T - 10, T + 10)).map(|h| h.findings.len());
 

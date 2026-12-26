@@ -213,7 +213,8 @@ mod tests {
         std::fs::remove_dir_all(&base).unwrap();
         // One ":(" per entry in the first group of flags: exactly three accounts.
         assert_eq!(folder.matches(":(OI)(CI)(F)").count(), 3, "{folder}");
-        assert_eq!(file.matches(":(I)(F)").count(), 3, "{file}");
+        // Not every version of Windows marks the rights of the file as inherited.
+        assert_eq!(file.replace("(I)", "").matches(":(F)").count(), 3, "{file}");
     }
 
     #[test]

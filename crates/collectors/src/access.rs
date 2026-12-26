@@ -153,6 +153,11 @@ mod tests {
     #[test]
     fn tells_protected_files_from_own_ones() {
         let windows = crate::util::windows_dir().unwrap();
+        if crate::process::is_elevated() && plain_token().is_none() {
+            // With UAC switched off, as on build servers, nobody has a token without these rights.
+            assert_eq!(replaceable(&format!(r"{windows}\System32\ntdll.dll")), None, "unknown, not a guess");
+            return;
+        }
         assert_eq!(replaceable(&format!(r"{windows}\System32\ntdll.dll")), Some(false));
         let own = std::env::temp_dir().join(format!("winsentinel-access-{}", std::process::id()));
         std::fs::write(&own, b"x").unwrap();
